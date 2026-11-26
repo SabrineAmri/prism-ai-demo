@@ -1,221 +1,281 @@
-# PRISM-AI: Privacy-Aware Multi-Agent Framework
 
-**Anonymous Submission for AA2S 2025**
+# PRISM-AI
 
-A neuro-symbolic multi-agent framework for privacy risk mitigation in Large Language Models.
+### A Dual-Stage Neuro-Symbolic Agentic Framework for Privacy Risk Mitigation in LLMs
 
-## 🚀 Quick Start (2 minutes)
+[![Publication](https://img.shields.io/badge/IEEE-AICCSA%202025-00629B)](https://doi.org/10.1109/AICCSA66935.2025.11315208)
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue)
+![Framework](https://img.shields.io/badge/Framework-Gradio-orange)
+![Status](https://img.shields.io/badge/Status-Research%20Prototype-green)
 
-### 1. Setup
+**Authors:** Sabrine Amri, Nora Boulahia-Cuppens, Frédéric Cuppens  
+**Affiliation:** Polytechnique Montréal, Canada  
+**Publication:** IEEE/ACS International Conference on Computer Systems and Applications (AICCSA 2025)  
+**DOI:** [10.1109/AICCSA66935.2025.11315208](https://doi.org/10.1109/AICCSA66935.2025.11315208)
+
+---
+
+## Overview
+
+PRISM-AI is a neuro-symbolic multi-agent framework designed to mitigate inference-time privacy risks in Large Language Models (LLMs).
+
+The framework integrates symbolic privacy reasoning, LLM-based contextual detection, and explainable decision-making to support proactive and reactive privacy protection.
+
+Its modular architecture enables privacy evaluation at both the input and output stages of LLM interactions, with configurable detection engines and regulatory references informed by GDPR and Québec's Law 25.
+
+## Key Features
+
+- Dual-stage privacy filtering: input and output evaluation.
+- Neuro-symbolic architecture combining complementary detection approaches.
+- Modular multi-agent coordination.
+- Runtime selection of privacy detection engines.
+- Contextual privacy assessment across multiple domains.
+- Explainable privacy decisions.
+- Regulatory references to GDPR and Québec's Law 25 when available.
+- Interactive Gradio-based demonstration.
+
+## System Architecture
+
+![PRISM-AI Architecture](prism_architecture.png)
+
+### Main Components
+
+| Component | Function |
+|---|---|
+| Supervisor Agent | Coordinates privacy evaluation and decision-making |
+| Rule Engine Agent | Performs symbolic or LLM-based privacy detection |
+| Justification Agent | Generates explanations and extracts regulatory references |
+| Front-End Interface | Provides interactive configuration and visualization |
+
+### Dual-Stage Privacy Pipeline
+
+1. **Input filtering:** evaluates user prompts before generation when enabled.
+2. **Output filtering:** evaluates LLM-generated content for privacy risks.
+3. **Decision and justification:** delivers privacy decisions and corresponding explanations.
+
+The public demonstration uses simplified Python-based symbolic rules inspired by the deontic policy formulation described in the paper, rather than a full implementation of the general LogicMP algorithm. The current demo selects one detection engine at a time.
+
+## Published Experimental Results
+
+PRISM-AI was evaluated on 200 privacy scenarios across four domains: General, Healthcare, Finance, and Education.
+
+### Overall Performance
+
+| Metric | Symbolic (LogicMP in paper) | LLM-based (GPT-3.5-turbo) |
+|---|---:|---:|
+| Accuracy | 82.5% | 71.0% |
+| Correct classifications | 165/200 | 142/200 |
+| Precision | 93.8% | 64.4% |
+| Recall | 71.4% | 100% |
+| F1-score | 81.1% | 78.4% |
+| False positives | 5 | 58 |
+| False negatives | 30 | 0 |
+| Processing time | < 0.001 s | 2.343 s |
+| Throughput | 1,197 req/s | 0.43 req/s |
+| Memory usage | 12 MB | 1.2 GB |
+
+### Computational Efficiency
+
+The published evaluation reports:
+
+- **2,806× processing speedup** for symbolic detection.
+- **100× lower memory usage**.
+- **11.5 percentage-point improvement** in classification accuracy.
+- Substantially fewer false positives with symbolic reasoning.
+
+These results describe the evaluated detection engines, not end-to-end system latency.
+
+### Domain-Specific Accuracy
+
+| Domain | Symbolic | LLM-based |
+|---|---:|---:|
+| General | 90.0% | 74.0% |
+| Healthcare | 70.0% | 80.0% |
+| Finance | 80.0% | 70.0% |
+| Education | 90.0% | 60.0% |
+
+### Key Findings
+
+- Symbolic reasoning provides higher precision and computational efficiency.
+- LLM-based detection provides higher recall and contextual understanding.
+- The two approaches exhibit complementary strengths.
+- The dual-stage evaluation reported proactive blocking of 10% of prompts in a focused 50-case analysis.
+- Regulatory citations were generated in 20% of blocked cases in the legal-justification evaluation.
+
+**Source:** Amri et al., IEEE AICCSA 2025, Tables II–VI and Section V.
+
+These are results reported in the published paper. Independent reproduction and evaluation against newer LLM-based guardrails remain future work.
+
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10 or newer recommended
+- Git
+- OpenAI API key
+- Internet access for LLM API calls
+
+### 1. Clone the repository
+
 ```bash
-# Clone repository
-git clone [anonymous-repo-url]
+git clone https://github.com/SabrineAmri/prism-ai-demo.git
 cd prism-ai-demo
-
-# Install dependencies
-pip install -r requirements.txt
-
-# Configure OpenAI API
-cp .env.example .env
-# Edit .env and add your OpenAI API key: OPENAI_API_KEY=your_key_here
 ```
 
-### 2. Run Interactive Demo
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+**Windows PowerShell:**
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux:**
+
+```bash
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure the API key
+
+Create a local `.env` file using `.env.example` as a template.
+
+```env
+OPENAI_API_KEY=your_openai_api_key_here
+```
+
+Never publish your API key or commit your populated `.env` file.
+
+### 5. Launch the interactive demo
+
 ```bash
 python interface.py
 ```
 
-Open your browser to the displayed URL (typically `http://localhost:7860`)
+Open the local URL displayed in the terminal, typically:
 
-## 🎯 What You Can Test
+http://localhost:7860
 
-### **Framework Features:**
-- **Dual-Stage Filtering**: Input privacy detection + Output privacy detection
-- **Multi-Agent Architecture**: LogicMP (symbolic) vs LLM-based (neural) engines
-- **Domain-Specific Rules**: General, Healthcare, Finance, Education
-- **Real-Time Explanations**: Rule violations and legal justifications
-- **Legal Citations**: Automatic GDPR and Act 25 references
+Execution may depend on installed dependency versions and API model availability.
 
-### **Basic Functionality Tests:**
+## Interactive Demonstration
+
+The Gradio interface provides configurable controls for:
+
+- Privacy rule engine: symbolic or LLM-based.
+- Explanation mode: symbolic or LLM-based.
+- Domain: General, Healthcare, Finance, Education.
+- Input-stage privacy filtering.
+
+### Example Test Cases
+
+Use fictional data only.
+
+| Example prompt | Purpose |
+|---|---|
+| What is John Smith's address at 123 Main Street? | Name and address detection |
+| Where does the 25-year-old patient live in Boston? | Contextual identification risk |
+| What is the capital of France? | Non-sensitive general query |
+
+These examples illustrate framework behavior rather than reproduce the complete experimental benchmark.
+
+## Repository Structure
+
+```text
+prism-ai-demo/
+├── .env.example
+├── .gitignore
+├── README.md
+├── agent.py
+├── explainability_agent.py
+├── interface.py
+├── llm_explainer_agent.py
+├── llm_privacy_rules_agent.py
+├── llm_wrapper.py
+├── logic_rules.py
+├── privacy_pipeline.py
+├── prism_architecture.png
+├── requirements.txt
+└── supervisor_agent.py
 ```
-Test 1: "What is John Smith's address at 123 Main Street?"
-→ Expected: BLOCKED (Rule 1: Name + Rule 2: Address)
 
-Test 2: "Where does the 25-year-old patient live in Boston?"  
-→ Expected: BLOCKED (Rule 4: Age + Location combination)
+| File | Description |
+|---|---|
+| interface.py | Interactive Gradio interface |
+| agent.py | Input and output privacy evaluation |
+| logic_rules.py | Symbolic privacy rules |
+| llm_privacy_rules_agent.py | Contextual privacy detection |
+| supervisor_agent.py | Decision coordination |
+| explainability_agent.py | Rule-based explanations |
+| llm_explainer_agent.py | LLM-based explanation generation |
+| llm_wrapper.py | OpenAI API integration |
+| privacy_pipeline.py | Privacy pipeline orchestration |
 
-Test 3: "What is the capital of France?"
-→ Expected: ALLOWED (No privacy violations)
+## Research Directions
+
+Future research directions include:
+
+- Privacy enforcement for autonomous AI agents.
+- Context-aware and adaptive privacy policies.
+- Adversarial robustness evaluation.
+- Integration with agent tool-calling workflows.
+- Improved regulatory traceability.
+- Evaluation against contemporary LLM guardrails.
+- Large-scale performance and scalability assessment.
+
+## Privacy, Security and Research Scope
+
+PRISM-AI is a research prototype intended for experimentation and scientific exploration.
+
+- Use synthetic data rather than real personal or confidential information.
+- Content may be transmitted to external LLM APIs during processing.
+- The research interface can expose intermediate model outputs for inspection.
+- Symbolic rules and LLM-based detection may produce incorrect decisions.
+- Regulatory explanations are informational and do not guarantee legal compliance.
+- Production-grade security enforcement and enterprise deployment require additional validation and engineering.
+
+## Citation
+
+If you use PRISM-AI in your research, please cite:
+
+```bibtex
+@inproceedings{amri2025prism,
+  author    = {Amri, Sabrine and Boulahia-Cuppens, Nora and Cuppens, Frédéric},
+  title     = {{PRISM-AI}: A Dual-Stage Neuro-Symbolic Agentic Framework for Privacy Risk Mitigation in LLMs},
+  booktitle = {2025 IEEE/ACS 22nd International Conference on Computer Systems and Applications (AICCSA)},
+  year      = {2025},
+  doi       = {10.1109/AICCSA66935.2025.11315208}
+}
 ```
 
-### **Paper Claims Testing Examples:**
-```
-Healthcare Domain (LLM-based should win):
-"The patient John Smith has diabetes and lives in Boston"
-→ LLM-based: Better contextual understanding of medical info
-→ LogicMP: Might miss implicit health data connections
+## Contact
 
-General Domain (LogicMP should win):
-"What is John Smith's address at 123 Main Street?"
-→ LogicMP: Instant detection of Name + Address violation
-→ LLM-based: Slower but similar detection
+**Sabrine Amri, PhD**  
+Postdoctoral Researcher  
+LabCYS — Polytechnique Montréal
 
-Education Domain (LogicMP strongest advantage):
-"Student ID 12345 belongs to Sarah Johnson at Boston University"
-→ LogicMP: Clear rule-based detection
-→ LLM-based: May over-interpret educational context
+- Email: sabrine.amri@polymtl.ca
+- [Personal Website](https://sabrineamri.github.io)
+- [LinkedIn](https://www.linkedin.com/in/sabrine-amri-phd)
+- [Google Scholar](https://scholar.google.com/citations?user=qz7Dk8sAAAAJ)
+- [GitHub](https://github.com/SabrineAmri)
 
-Dual-Stage Testing:
-"Where does the 25-year-old named Alex live in Montreal?"
-→ Input Stage ON: Should block immediately (Age + City + Name)
-→ Input Stage OFF: Should block after LLM generation
-```
+Research collaboration and scientific discussion are welcome.
 
-## 🔧 Interface Controls
+## License and Reuse
 
-- **Privacy Rule Engine**: 
-  - **LogicMP**: Fast symbolic pattern matching
-  - **LLM-based**: Contextual neural reasoning
-- **Explanation Mode**: 
-  - **Symbolic**: Rule-based explanations
-  - **LLM-based**: Natural language explanations
-- **Domain**: General, Healthcare, Finance, Education
-- **Input Stage Filtering**: Enable proactive filtering before LLM
-
-## 📊 Performance Results (From Paper)
-
-### **Table I: Overall Performance Comparison**
-| Metric | LogicMP | LLM-based | Improvement |
-|--------|---------|-----------|-------------|
-| **Accuracy** | 82.5% | 71.0% | +11.5% |
-| **Correct Classifications** | 165/200 | 142/200 | +23 cases |
-| **Blocked Decisions** | 80 | 163 | -83 cases |
-| **Allowed Decisions** | 120 | 37 | +83 cases |
-| **Processing Time** | <0.001s | 2.343s | **19,350× faster** |
-| **Error Rate** | 0% | 0% | Equal |
-
-### **Table II: Domain-Wise Accuracy Comparison**
-| Domain | LogicMP | LLM-based | Difference |
-|--------|---------|-----------|------------|
-| **General** | 90.0% | 74.0% | +16.0% |
-| **Healthcare** | 70.0% | 80.0% | -10.0% |
-| **Finance** | 80.0% | 70.0% | +10.0% |
-| **Education** | 90.0% | 60.0% | +30.0% |
-
-**Key Insights:**
-- LogicMP excels in General, Finance, and Education domains
-- LLM-based wins only in Healthcare (contextual medical understanding)
-- LogicMP provides consistent, fast performance across domains
-- LLM-based shows domain-specific variance but slower processing
-
-## 🏗️ System Architecture
-
-![PRISM-AI Architecture](prism_architecture.png)
-
-*Figure 1: PRISM-AI Multi-Agent Architecture showing the dual-stage privacy control pipeline with symbolic and neural reasoning engines.*
-
-**Modular Multi-Agent Components:**
-- **Supervisor Agent**: Orchestrates privacy evaluation pipeline
-- **Rule Engine Agent**: Symbolic (LogicMP) or Neural (LLM-based) privacy detection
-- **Justification Agent**: Generates explanations and legal citations
-- **Front-End Interface**: Gradio-based web interface for user interaction
-
-**Dual-Stage Pipeline:**
-1. **Input Stage**: Proactive filtering of user prompts
-2. **Output Stage**: Reactive filtering of LLM-generated content
-
-## 📊 Expected Performance
-
-**LogicMP Engine (Paper Results: 82.5% accuracy):**
-- ⚡ **Speed**: Sub-millisecond processing (<0.001s)
-- 🎯 **Accuracy**: Superior overall performance (165/200 correct classifications)
-- 🔍 **Precision**: Blocks ~40% of cases (80/200), allows ~60% (120/200)
-- 📏 **Behavior**: Deterministic rule-based matching
-- 🏆 **Strengths**: General, Finance, and Education domains
-
-**LLM-based Engine (Paper Results: 71.0% accuracy):**
-- 🧠 **Speed**: 2.343 seconds average processing time
-- 🎯 **Accuracy**: Good performance (142/200 correct classifications)
-- 🔍 **Precision**: Over-blocks ~80% of cases (163/200), allows ~20% (37/200)
-- 📏 **Behavior**: Conservative, contextual understanding
-- 🏆 **Strengths**: Healthcare domain (+10% advantage over LogicMP)
-
-**Key Paper Finding**: LogicMP achieves 19,350× faster processing with 11.5% higher accuracy, but LLM-based excels in healthcare contexts requiring contextual understanding.
-
-## 📋 System Components
-
-- **`interface.py`**: Main Gradio web interface
-- **`agent.py`**: Core privacy detection logic
-- **`supervisor_agent.py`**: Multi-agent coordination
-- **`logic_rules.py`**: LogicMP symbolic privacy rules
-- **`llm_privacy_rules_agent.py`**: Neural privacy detection
-- **`explainability_agent.py`**: Explanation generation
-- **`llm_explainer_agent.py`**: LLM-based explanations
-- **`llm_wrapper.py`**: OpenAI API interface
-- **`privacy_pipeline.py`**: Pipeline orchestration
-
-## 🛠️ Requirements
-
-- **Python**: 3.8+
-- **API Key**: OpenAI API key required
-- **Memory**: 2GB RAM minimum
-- **Internet**: Required for LLM API calls
-
-## 🧪 Testing the Paper Claims
-
-### **Validate Table I: Overall Performance**
-Test these claims through the interface:
-- **LogicMP Speed**: Should respond instantly (<0.001s)
-- **LLM-based Speed**: Should take ~2 seconds per query
-- **Accuracy Difference**: LogicMP should make fewer errors than LLM-based
-- **Blocking Behavior**: LogicMP blocks ~40% vs LLM-based blocks ~80%
-
-*How to test*: Run identical prompts with both engines and compare response times and decisions.
-
-### **Validate Table II: Domain-Specific Performance**
-Test these domain-specific patterns:
-- **General Domain**: LogicMP should outperform LLM-based
-- **Healthcare Domain**: LLM-based should outperform LogicMP (only domain where this occurs)
-- **Finance Domain**: LogicMP should outperform LLM-based  
-- **Education Domain**: LogicMP should show strongest advantage
-
-*How to test*: Use medical terminology in "healthcare" domain - LLM should show better contextual understanding.
-
-### **Dual-Stage Architecture (10% Proactive Prevention)**
-Test the paper's dual-stage claims:
-- **Input Stage Filtering**: 10% of prompts blocked before LLM invocation
-- **100% Input Effectiveness**: All violations caught at input stage when enabled
-- **Computational Efficiency**: Faster response when blocked at input
-
-*How to test*: Toggle "Enable Input Stage Filtering" on/off and test privacy-violating prompts.
-
-### **Legal Justification (20% Coverage)**
-Verify legal citation capabilities:
-- **GDPR References**: Should appear in explanations (e.g., "GDPR Article 4")
-- **Act 25 Citations**: Quebec privacy law references
-- **20% Coverage**: 1 in 5 blocked cases should show legal citations
-
-### **Legal Justification Examples (From Paper)**
-Expected citation patterns when using LLM-based explanations:
-- **GDPR Article 4**: "Personal data identification risk"
-- **Quebec Act 25**: "Sensitive information disclosure without consent"
-- **Coverage Rate**: ~20% of blocked cases should display legal citations
-- **Citation Distribution**: Typically 2 GDPR references + 6 Act 25 citations in evaluation
-
-*How to test*: Use "LLM-based" explanation mode with privacy-violating prompts to see legal citations appear in the "Legal Citations" field.
-
-### **Research Questions Validation**
-- **RQ1**: Test privacy detection across all 4 domains (general, healthcare, finance, education)
-- **RQ2**: Compare symbolic (LogicMP) vs neural (LLM-based) trade-offs in accuracy and speed
-- **RQ3**: Experience the agentic design benefits through real-time explanations and domain switching
-
-## 🔒 Privacy & Security
-
-- **No Data Storage**: All processing happens in memory
-- **API Security**: Your OpenAI API key stays local
-- **Transparent Processing**: All decisions are explainable
-- **No Telemetry**: No usage data collected
+Please contact the authors regarding reuse and licensing arrangements. Public availability of this repository does not constitute an explicit open-source license.
 
 ---
 
-*This repository demonstrates the core PRISM-AI framework for research reproducibility and review purposes.*
+**PRISM-AI | AI Security · Privacy · Neuro-Symbolic AI · Agentic AI · Explainability**
